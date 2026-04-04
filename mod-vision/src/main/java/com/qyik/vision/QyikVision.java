@@ -9,8 +9,11 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.minecraft.client.MinecraftClient;
+import net.fabricmc.loader.api.FabricLoader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.nio.file.Path;
 
 /**
  * Qyik 20:20 Vision - a client-side Fabric LOD mod for beautiful distant terrain rendering.
@@ -49,7 +52,7 @@ public class QyikVision implements ClientModInitializer {
         dataCache = new LODDataCache(config);
 
         // Initialize LOD world (manages regions, chunk data, background threads)
-        lodWorld = new LODWorld(config, dataCache);
+        lodWorld = new LODWorld(config);
 
         // Initialize renderer (VBOs, shader compilation deferred until GL context ready)
         lodRenderer = new LODRenderer(config, lodWorld);
@@ -99,13 +102,10 @@ public class QyikVision implements ClientModInitializer {
         // Update LOD world periodically (check for new regions to load/unload)
         if (tickCounter % LOD_UPDATE_INTERVAL == 0) {
             double playerX = client.player.getX();
+            double playerY = client.player.getY();
             double playerZ = client.player.getZ();
-            lodWorld.updatePlayerPosition(playerX, playerZ);
-        }
-
-        // Every 5 ticks, process queued chunk extractions
-        if (tickCounter % 5 == 0) {
-            lodWorld.processChunkQueue();
+            lodWorld.updateCameraPosition(playerX, playerY, playerZ);
+            lodWorld.unloadDistantRegions();
         }
     }
 
