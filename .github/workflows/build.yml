@@ -2,9 +2,10 @@ name: Build Qyik Client
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'claude/**']
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -41,7 +42,7 @@ jobs:
         run: |
           mkdir -p vulkan-renderer/build/cmake-build
           cd vulkan-renderer/build/cmake-build
-          cmake ../../src/main/cpp \
+          cmake ../.. \
             -DCMAKE_BUILD_TYPE=Release \
             -DJAVA_HOME="${JAVA_HOME}"
           cmake --build . --config Release --parallel
