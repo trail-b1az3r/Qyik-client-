@@ -113,9 +113,20 @@ public class QyikVision implements ClientModInitializer {
      * Called when the client world changes (dimension switch, server join/leave).
      * Triggers LOD world swap and cache flush.
      */
-    public void onWorldChanged(String worldId) {
-        LOGGER.info("[Qyik Vision] World changed to: {}", worldId);
-        lodWorld.onDimensionChange(worldId);
+    public void onWorldChanged(String dimensionId) {
+        LOGGER.info("[Qyik Vision] World changed to: {}", dimensionId);
+
+        // Set up the LOD world for the new dimension
+        Path cacheBase = FabricLoader.getInstance().getGameDir().resolve("qyik-vision");
+        MinecraftClient client = MinecraftClient.getInstance();
+        String worldName = client.isInSingleplayer() ? "singleplayer" : "multiplayer";
+        if (client.getCurrentServerEntry() != null) {
+            worldName = client.getCurrentServerEntry().address
+                .replace(':', '_').replace('/', '_');
+        }
+        lodWorld.setWorld(cacheBase, worldName, dimensionId);
+        dataCache.setWorld(worldName, dimensionId);
+
         if (lodRenderer != null) {
             lodRenderer.invalidateAll();
         }
