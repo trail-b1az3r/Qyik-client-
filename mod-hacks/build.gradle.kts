@@ -16,15 +16,8 @@ dependencies {
     mappings("net.fabricmc:yarn:${yarnMappings}:v2")
     modImplementation("net.fabricmc:fabric-loader:${loaderVersion}")
 
-    // Fabric API
+    // Fabric API (includes all sub-modules transitively)
     modImplementation("net.fabricmc.fabric-api:fabric-api:${fabricVersion}")
-
-    // Fabric API modules used by hacks
-    modImplementation("net.fabricmc.fabric-api:fabric-networking-api-v1:${fabricVersion}")
-    modImplementation("net.fabricmc.fabric-api:fabric-key-binding-api-v1:${fabricVersion}")
-    modImplementation("net.fabricmc.fabric-api:fabric-rendering-v1:${fabricVersion}")
-    modImplementation("net.fabricmc.fabric-api:fabric-lifecycle-events-v1:${fabricVersion}")
-    modImplementation("net.fabricmc.fabric-api:fabric-command-api-v2:${fabricVersion}")
 
     // Depend on mod-optimize for shared utilities and base classes
     implementation(project(":mod-optimize"))
