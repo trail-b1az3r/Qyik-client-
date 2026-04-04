@@ -61,7 +61,7 @@ tasks.processResources {
 }
 
 tasks.withType<JavaCompile> {
-    options.release.set(17)
+    options.release.set(21)
 }
 
 tasks.jar {
