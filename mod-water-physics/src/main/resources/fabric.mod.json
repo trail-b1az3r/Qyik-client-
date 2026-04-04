@@ -1,0 +1,34 @@
+{
+    "schemaVersion": 1,
+    "id": "qyik-water",
+    "version": "${version}",
+    "name": "Qyik Water Physics",
+    "description": "Reactive water wave physics with custom shaders. Water responds to player movement, entities, block changes, and rain with realistic wave propagation, reflections, caustics, and foam.",
+    "authors": [
+        "Qyik"
+    ],
+    "contact": {
+        "homepage": "https://github.com/qyik/qyik-water-physics",
+        "sources": "https://github.com/qyik/qyik-water-physics"
+    },
+    "license": "MIT",
+    "icon": "assets/qyik-water/icon.png",
+    "environment": "client",
+    "entrypoints": {
+        "client": [
+            "com.qyik.water.QyikWaterPhysics"
+        ]
+    },
+    "mixins": [
+        "qyik-water.mixins.json"
+    ],
+    "depends": {
+        "fabricloader": ">=0.16.0",
+        "fabric-api": ">=0.100.0",
+        "minecraft": "~1.21.1",
+        "java": ">=17"
+    },
+    "suggests": {
+        "sodium": "*"
+    }
+}
