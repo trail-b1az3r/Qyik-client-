@@ -6,10 +6,14 @@ plugins {
 version = "1.0.0"
 group = "com.qyik.water"
 
-val minecraftVersion = "1.21.4"
-val yarnMappings = "1.21.4+build.8"
-val loaderVersion = "0.16.10"
-val fabricApiVersion = "0.114.0+1.21.4"
+base {
+    archivesName.set("qyik-water-physics")
+}
+
+val minecraftVersion = "1.21.1"
+val yarnMappings = "1.21.1+build.3"
+val loaderVersion = "0.16.9"
+val fabricApiVersion = "0.104.0+1.21.1"
 
 repositories {
     mavenCentral()
@@ -32,17 +36,20 @@ loom {
             runDir("run")
         }
     }
+    mixin {
+        defaultRefmapName.set("qyik-water-refmap.json")
+    }
 }
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
     withSourcesJar()
 }
 
 tasks.withType<JavaCompile> {
     options.encoding = "UTF-8"
-    options.release.set(21)
+    options.release.set(17)
 }
 
 tasks.processResources {
