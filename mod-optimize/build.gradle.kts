@@ -16,14 +16,8 @@ dependencies {
     mappings("net.fabricmc:yarn:${yarnMappings}:v2")
     modImplementation("net.fabricmc:fabric-loader:${loaderVersion}")
 
-    // Fabric API modules
+    // Fabric API (includes all sub-modules transitively)
     modImplementation("net.fabricmc.fabric-api:fabric-api:${fabricVersion}")
-
-    // Performance-related dependencies
-    modImplementation("net.fabricmc.fabric-api:fabric-rendering-fluids-v1:${fabricVersion}")
-    modImplementation("net.fabricmc.fabric-api:fabric-rendering-v1:${fabricVersion}")
-    modImplementation("net.fabricmc.fabric-api:fabric-lifecycle-events-v1:${fabricVersion}")
-    modImplementation("net.fabricmc.fabric-api:fabric-resource-loader-v0:${fabricVersion}")
 }
 
 loom {
