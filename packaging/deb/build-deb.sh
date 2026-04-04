@@ -47,7 +47,7 @@ cp "${LAUNCHER_JAR}" "${PKG_DIR}/opt/qyik-client/qyik-launcher.jar"
 echo "Installed launcher: $(basename "${LAUNCHER_JAR}")"
 
 # --- Install mod JARs ---
-for mod_dir in mod-optimize mod-hacks; do
+for mod_dir in mod-optimize mod-hacks mod-vision mod-water-physics mod-water-entity; do
     MOD_JAR="$(find "${PROJECT_ROOT}/${mod_dir}/build/libs" -name '*.jar' -not -name '*-sources.jar' -not -name '*-dev.jar' 2>/dev/null | head -1)"
     if [ -n "${MOD_JAR}" ]; then
         cp "${MOD_JAR}" "${PKG_DIR}/opt/qyik-client/mods/"

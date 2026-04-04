@@ -1,0 +1,46 @@
+{
+  "configVersion": 1,
+  "globalForceMultiplier": 1.0,
+  "boatPhysics": {
+    "enabled": true,
+    "pitchIntensity": 1.0,
+    "rollIntensity": 1.0,
+    "wakeEnabled": true,
+    "wakeIntensity": 1.0,
+    "capsizingEnabled": false,
+    "capsizeAngleThreshold": 45.0,
+    "paddleSplashEnabled": true,
+    "hullSamplePoints": 5
+  },
+  "itemPhysics": {
+    "enabled": true,
+    "floatDurationTicks": -1,
+    "driftSpeed": 0.8,
+    "windDriftEnabled": false,
+    "windDriftMultiplier": 0.3,
+    "clusteringEnabled": true,
+    "clusteringRange": 1.5,
+    "waterloggingTimeTicks": 6000,
+    "sinkSpeed": 0.02
+  },
+  "mobPhysics": {
+    "enabled": true,
+    "forceMultiplier": 1.0,
+    "aquaticNatural": true,
+    "hostileResistance": 0.6,
+    "passivePushMultiplier": 1.2,
+    "sizeScalingEnabled": true
+  },
+  "splash": {
+    "intensity": 1.0,
+    "particleCount": 16,
+    "waveDisturbanceEnabled": true,
+    "continuousSwimDisturbance": true
+  },
+  "performance": {
+    "maxAffectedEntities": 64,
+    "simulationDistance": 4,
+    "tickRate": 1,
+    "skipInvisibleEntities": true
+  }
+}

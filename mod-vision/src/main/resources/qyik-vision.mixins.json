@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.qyik.vision.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "WorldRendererMixin",
+    "ClientWorldMixin",
+    "ChunkStatusMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": []
+}

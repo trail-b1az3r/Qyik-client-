@@ -1,0 +1,16 @@
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "com.qyik.water.mixin",
+    "compatibilityLevel": "JAVA_17",
+    "client": [
+        "FluidRendererMixin",
+        "WorldRendererMixin",
+        "EntityMixin",
+        "ClientWorldMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    },
+    "refmap": "qyik-water-refmap.json"
+}

@@ -3,6 +3,7 @@
 #include <vulkan/vulkan.h>
 #include <GLFW/glfw3.h>
 
+#include <array>
 #include <vector>
 #include <string>
 #include <optional>

@@ -1,0 +1,62 @@
+{
+  "configVersion": 2,
+  "preset": "balanced",
+  "debugOverlay": false,
+  "chunkRendering": {
+    "greedyMeshing": true,
+    "faceCulling": true,
+    "occlusionCulling": true,
+    "frustumCulling": true,
+    "renderBatching": true,
+    "indirectDraw": true,
+    "maxChunkRebuildsPerFrame": 8,
+    "chunkBuildThreads": 4,
+    "meshCompressionLevel": 2
+  },
+  "lod": {
+    "enabled": true,
+    "fullDetailDistance": 4,
+    "halfDetailDistance": 8,
+    "quarterDetailDistance": 16,
+    "minimalDetailDistance": 32,
+    "transitionBlending": true,
+    "transitionSpeed": 0.05
+  },
+  "entityRendering": {
+    "cullingEnabled": true,
+    "maxEntityRenderDistance": 64,
+    "entityLOD": true,
+    "behindCameraCulling": true,
+    "tickRateReduction": true,
+    "shadowRenderDistance": 32
+  },
+  "particles": {
+    "maxParticles": 4096,
+    "distanceCulling": true,
+    "particleLOD": true,
+    "cullDistance": 32
+  },
+  "lighting": {
+    "deferredUpdates": true,
+    "maxUpdatesPerTick": 128,
+    "batchProcessing": true,
+    "prioritizeNearPlayer": true
+  },
+  "memory": {
+    "chunkCacheSizeMB": 512,
+    "modelCacheSize": 4096,
+    "preloadChunks": true,
+    "predictiveLoading": true
+  },
+  "async": {
+    "asyncChunkLoading": true,
+    "loadingThreads": 3,
+    "maxLoadsPerTick": 4,
+    "priorityQueue": true
+  },
+  "advanced": {
+    "blockModelCache": true,
+    "compactVertexFormat": true,
+    "ambientOcclusionOptimized": true
+  }
+}

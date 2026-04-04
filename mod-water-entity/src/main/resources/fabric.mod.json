@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "qyik-water-entity",
+  "version": "1.0.0",
+  "name": "Qyik Water Entity Physics",
+  "description": "Makes water waves from qyik-water actually move entities around. Boats bob on waves, items float and drift, mobs get pushed by currents. Open-source Physics Mod Pro alternative.",
+  "authors": [
+    "Qyik Team"
+  ],
+  "contact": {
+    "homepage": "https://github.com/qyik/qyik-client",
+    "sources": "https://github.com/qyik/qyik-client",
+    "issues": "https://github.com/qyik/qyik-client/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/qyik-water-entity/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.qyik.waterentity.QyikWaterEntity"
+    ]
+  },
+  "mixins": [
+    "qyik-water-entity.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.14.0",
+    "minecraft": ">=1.20.1",
+    "java": ">=17",
+    "fabric-api": "*",
+    "qyik-water": ">=1.0.0"
+  },
+  "suggests": {
+    "qyik-optimize": "*"
+  },
+  "custom": {
+    "modmenu": {
+      "badges": ["library"],
+      "parent": "qyik-water",
+      "links": {
+        "modmenu.discord": "https://discord.gg/qyik"
+      }
+    }
+  }
+}
