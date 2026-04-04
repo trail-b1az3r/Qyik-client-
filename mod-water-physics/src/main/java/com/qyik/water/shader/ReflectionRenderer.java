@@ -166,12 +166,12 @@ public class ReflectionRenderer {
         GL11.glClear(GL11.GL_COLOR_BUFFER_BIT | GL11.GL_DEPTH_BUFFER_BIT);
 
         // Enable clip plane to only render above water
-        GL11.glEnable(GL11.GL_CLIP_DISTANCE0);
+        GL11.glEnable(GL30.GL_CLIP_DISTANCE0);
 
         // Reflection render pass would be triggered here via mixin
         // For now, store state for the mixin to pick up
 
-        GL11.glDisable(GL11.GL_CLIP_DISTANCE0);
+        GL11.glDisable(GL30.GL_CLIP_DISTANCE0);
         GL30.glBindFramebuffer(GL30.GL_FRAMEBUFFER, 0);
 
         // Restore viewport

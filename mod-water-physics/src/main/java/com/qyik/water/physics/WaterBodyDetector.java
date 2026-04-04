@@ -127,7 +127,7 @@ public class WaterBodyDetector {
 
                     // Search for water surface: scan Y levels near sea level and player Y
                     for (int y = Math.max(world.getBottomY(), playerPos.getY() - 32);
-                         y < Math.min(world.getTopYInclusive(), playerPos.getY() + 32); y++) {
+                         y < Math.min(world.getTopY(), playerPos.getY() + 32); y++) {
 
                         BlockPos pos = new BlockPos(worldX, y, worldZ);
                         long key = pos.asLong();

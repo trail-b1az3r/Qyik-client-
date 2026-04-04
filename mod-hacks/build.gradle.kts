@@ -24,12 +24,9 @@ dependencies {
 }
 
 loom {
-    splitEnvironmentSourceSets()
-
     mods {
         register("qyik-hacks") {
             sourceSet(sourceSets["main"])
-            sourceSet(sourceSets["client"])
         }
     }
 
@@ -37,9 +34,6 @@ loom {
         named("client") {
             ideConfigGenerated(true)
             vmArgs("-Xmx2G")
-        }
-        named("server") {
-            ideConfigGenerated(true)
         }
     }
 }

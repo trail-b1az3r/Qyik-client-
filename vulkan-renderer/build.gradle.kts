@@ -93,7 +93,7 @@ tasks.register<Exec>("cmakeConfigure") {
     workingDir(nativeBuildDir)
     commandLine(
         "cmake",
-        nativeSrcDir.absolutePath,
+        projectDir.absolutePath,
         "-DCMAKE_BUILD_TYPE=Release",
         "-DJNI_HEADER_DIR=${jniHeaderDir.get().asFile.absolutePath}",
         "-DJAVA_HOME=${System.getProperty("java.home")}"
