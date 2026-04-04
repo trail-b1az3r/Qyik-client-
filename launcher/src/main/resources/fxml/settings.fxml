@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.qyik.launcher.ui.controllers.SettingsController"
+            fitToWidth="true" styleClass="content-scroll">
+
+    <VBox spacing="20">
+        <padding>
+            <Insets top="20" right="24" bottom="20" left="24"/>
+        </padding>
+
+        <Label text="Settings" styleClass="page-title"/>
+
+        <!-- Memory Allocation -->
+        <VBox styleClass="card" spacing="10">
+            <padding>
+                <Insets top="14" right="20" bottom="14" left="20"/>
+            </padding>
+            <Label text="Memory Allocation" styleClass="card-title"/>
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Slider fx:id="memorySlider" HBox.hgrow="ALWAYS"/>
+                <Label fx:id="memoryValueLabel" text="4 GB" styleClass="setting-value" minWidth="60"/>
+            </HBox>
+        </VBox>
+
+        <!-- Java Path -->
+        <VBox styleClass="card" spacing="10">
+            <padding>
+                <Insets top="14" right="20" bottom="14" left="20"/>
+            </padding>
+            <Label text="Java Path" styleClass="card-title"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <TextField fx:id="javaPathField" promptText="Path to java executable"
+                           HBox.hgrow="ALWAYS" styleClass="setting-field"/>
+                <Button text="Browse" onAction="#onBrowseJavaPath" styleClass="browse-button"/>
+            </HBox>
+        </VBox>
+
+        <!-- Vulkan Renderer -->
+        <VBox styleClass="card" spacing="10">
+            <padding>
+                <Insets top="14" right="20" bottom="14" left="20"/>
+            </padding>
+            <Label text="Vulkan Renderer" styleClass="card-title"/>
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="Enable custom Vulkan rendering pipeline:" styleClass="card-text"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <ToggleButton fx:id="vulkanToggle" text="Disabled" styleClass="toggle-button"/>
+            </HBox>
+        </VBox>
+
+        <!-- Performance Presets -->
+        <VBox styleClass="card" spacing="10">
+            <padding>
+                <Insets top="14" right="20" bottom="14" left="20"/>
+            </padding>
+            <Label text="Performance" styleClass="card-title"/>
+
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="Preset:" styleClass="setting-label"/>
+                <ComboBox fx:id="presetCombo" styleClass="filter-combo" prefWidth="160"/>
+            </HBox>
+
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="Render Distance:" styleClass="setting-label" minWidth="120"/>
+                <Slider fx:id="renderDistanceSlider" HBox.hgrow="ALWAYS"/>
+                <Label fx:id="renderDistanceLabel" text="12 chunks" styleClass="setting-value" minWidth="80"/>
+            </HBox>
+
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="Chunk Load Speed:" styleClass="setting-label" minWidth="120"/>
+                <Slider fx:id="chunkSpeedSlider" HBox.hgrow="ALWAYS"/>
+                <Label fx:id="chunkSpeedLabel" text="5x" styleClass="setting-value" minWidth="80"/>
+            </HBox>
+
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="VSync:" styleClass="setting-label" minWidth="120"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <ToggleButton fx:id="vsyncToggle" text="On" styleClass="toggle-button"/>
+            </HBox>
+
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="FPS Limit:" styleClass="setting-label" minWidth="120"/>
+                <Slider fx:id="fpsLimitSlider" HBox.hgrow="ALWAYS"/>
+                <Label fx:id="fpsLimitLabel" text="120 FPS" styleClass="setting-value" minWidth="80"/>
+            </HBox>
+        </VBox>
+
+        <!-- JVM Arguments -->
+        <VBox styleClass="card" spacing="10">
+            <padding>
+                <Insets top="14" right="20" bottom="14" left="20"/>
+            </padding>
+            <Label text="Custom JVM Arguments" styleClass="card-title"/>
+            <TextArea fx:id="jvmArgsField" prefRowCount="3" wrapText="true"
+                      styleClass="jvm-args-field"
+                      promptText="-XX:+UseG1GC -XX:+ParallelRefProcEnabled ..."/>
+        </VBox>
+
+        <!-- Action Buttons -->
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Button text="Save Settings" onAction="#onSaveSettings" styleClass="accent-button" prefHeight="38"/>
+            <Button text="Reset to Defaults" onAction="#onResetDefaults" styleClass="reset-button" prefHeight="38"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="saveStatusLabel" text="" styleClass="save-status"/>
+        </HBox>
+
+    </VBox>
+</ScrollPane>

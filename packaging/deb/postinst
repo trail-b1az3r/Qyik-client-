@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+set -e
+
+QYIK_DIR=".qyik"
+
+case "$1" in
+    configure)
+        # Create .qyik directory for each existing user with a home directory
+        for home_dir in /home/*; do
+            if [ -d "${home_dir}" ]; then
+                user="$(basename "${home_dir}")"
+                qyik_path="${home_dir}/${QYIK_DIR}"
+
+                if [ ! -d "${qyik_path}" ]; then
+                    mkdir -p "${qyik_path}"
+                    mkdir -p "${qyik_path}/profiles"
+                    mkdir -p "${qyik_path}/mods"
+                    mkdir -p "${qyik_path}/logs"
+
+                    # Copy bundled mods as defaults
+                    if [ -d /opt/qyik-client/mods ]; then
+                        cp /opt/qyik-client/mods/*.jar "${qyik_path}/mods/" 2>/dev/null || true
+                    fi
+
+                    # Set ownership to the actual user
+                    if id "${user}" >/dev/null 2>&1; then
+                        chown -R "${user}:${user}" "${qyik_path}"
+                    fi
+                fi
+            fi
+        done
+
+        # Update desktop database
+        if command -v update-desktop-database >/dev/null 2>&1; then
+            update-desktop-database /usr/share/applications/ 2>/dev/null || true
+        fi
+
+        # Update icon cache
+        if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+            gtk-update-icon-cache -f /usr/share/icons/hicolor/ 2>/dev/null || true
+        fi
+        ;;
+
+    abort-upgrade|abort-remove|abort-deconfigure)
+        ;;
+
+    *)
+        echo "postinst called with unknown argument: $1" >&2
+        exit 1
+        ;;
+esac
+
+exit 0

@@ -1,0 +1,21 @@
+Package: qyik-client
+Version: 0.1.0
+Section: games
+Priority: optional
+Architecture: amd64
+Depends: openjdk-17-jre | openjdk-21-jre, libvulkan1, libglfw3
+Recommends: vulkan-tools, mesa-vulkan-drivers
+Maintainer: Qyik Team <dev@qyik.com>
+Homepage: https://github.com/qyik/qyik-client
+Description: High-performance Minecraft client with custom Vulkan renderer
+ Qyik Client is a feature-rich Minecraft client and launcher featuring
+ a custom Vulkan-based renderer for improved graphics performance,
+ optimization mods, and additional gameplay modules.
+ .
+ Includes:
+  - Qyik Launcher (JavaFX-based game launcher)
+  - Vulkan Renderer (native JNI library for GPU-accelerated rendering)
+  - Optimization Mod (performance improvements for Fabric)
+  - Hacks Mod (gameplay utilities for singleplayer/authorized use)
+ .
+ Supports Minecraft versions 1.20.1-1.20.4 and 1.21.1-1.21.10.
