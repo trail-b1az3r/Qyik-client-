@@ -6,8 +6,11 @@ High-performance Minecraft client with a custom Vulkan renderer, optimization mo
 
 - **Custom Vulkan Renderer** - Native JNI-based renderer using Vulkan for significantly improved graphics performance over the default OpenGL pipeline
 - **Optimization Mod** - Fabric mod that improves frame rates, reduces memory usage, and optimizes chunk rendering
+- **Qyik 20:20 Vision** - Distant Horizons/Voxy-style LOD mod with atmospheric scattering, seamless terrain transitions, and render distances up to 512 chunks
+- **Water Wave Physics** - Reactive client-side water simulation with real wave propagation, reflections, caustics, foam, and custom GLSL shaders
+- **Water Entity Physics** - Physics Mod Pro-style open-source addon: boats ride waves, items float and drift, entities get pushed by currents
 - **Hacks Module** - Gameplay utility mod with configurable keybinds and modules (see disclaimer below)
-- **Launcher** - JavaFX-based launcher with profile management, mod configuration, and automatic updates
+- **Launcher** - JavaFX-based launcher with Modrinth mod browser, profile management, and mod configuration
 - **Multi-version Support** - Compatible with Minecraft 1.20.1-1.20.4 and 1.21.1-1.21.10
 
 ## Project Structure
@@ -15,8 +18,11 @@ High-performance Minecraft client with a custom Vulkan renderer, optimization mo
 ```
 qyik-client/
 ├── launcher/           # JavaFX launcher application
-├── mod-optimize/       # Fabric optimization mod
+├── mod-optimize/       # Fabric optimization mod (Sodium-like)
 ├── mod-hacks/          # Fabric gameplay utilities mod
+├── mod-vision/         # Qyik 20:20 Vision - LOD terrain rendering
+├── mod-water-physics/  # Reactive water wave simulation + shaders
+├── mod-water-entity/   # Water entity physics (boats, items, mobs)
 ├── vulkan-renderer/    # Vulkan renderer (C++/JNI + Java bindings)
 ├── flatpak/            # Flatpak packaging manifest and metadata
 └── packaging/deb/      # Debian packaging scripts

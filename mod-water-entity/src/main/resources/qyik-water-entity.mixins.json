@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.qyik.waterentity.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "BoatEntityMixin",
+    "EntityMixin",
+    "ItemEntityMixin",
+    "LivingEntityMixin",
+    "ExperienceOrbMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": []
+}

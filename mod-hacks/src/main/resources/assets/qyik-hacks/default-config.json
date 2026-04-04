@@ -1,0 +1,116 @@
+{
+  "configVersion": 1,
+  "termsAccepted": false,
+  "hudOverlay": {
+    "enabled": true,
+    "position": "TOP_RIGHT",
+    "showKeybinds": true,
+    "backgroundColor": "#80000000",
+    "textColor": "#FFFFFFFF"
+  },
+  "modules": {
+    "fly": {
+      "enabled": false,
+      "keybind": "G",
+      "speed": 2.0,
+      "antiKick": true,
+      "antiKickInterval": 40
+    },
+    "autoFlyTo": {
+      "enabled": false,
+      "keybind": "H",
+      "speed": 5.0,
+      "targetX": 0,
+      "targetY": 64,
+      "targetZ": 0,
+      "avoidObstacles": true
+    },
+    "speed": {
+      "enabled": false,
+      "keybind": "V",
+      "multiplier": 2.0,
+      "mode": "VANILLA"
+    },
+    "noFall": {
+      "enabled": false,
+      "keybind": "N"
+    },
+    "reach": {
+      "enabled": false,
+      "keybind": "R",
+      "distance": 4.5
+    },
+    "autoShield": {
+      "enabled": false,
+      "keybind": "J",
+      "reactionDelay": 50,
+      "detectProjectiles": true,
+      "detectPlayers": true,
+      "detectExplosions": true
+    },
+    "killAura": {
+      "enabled": false,
+      "keybind": "K",
+      "range": 4.0,
+      "attackSpeed": 1.0,
+      "targetPriority": "CLOSEST",
+      "rotationSmoothing": true
+    },
+    "criticals": {
+      "enabled": false,
+      "keybind": "C"
+    },
+    "xray": {
+      "enabled": false,
+      "keybind": "X",
+      "visibleBlocks": [
+        "minecraft:diamond_ore", "minecraft:deepslate_diamond_ore",
+        "minecraft:iron_ore", "minecraft:deepslate_iron_ore",
+        "minecraft:gold_ore", "minecraft:deepslate_gold_ore",
+        "minecraft:emerald_ore", "minecraft:deepslate_emerald_ore",
+        "minecraft:ancient_debris", "minecraft:lapis_ore",
+        "minecraft:deepslate_lapis_ore", "minecraft:redstone_ore",
+        "minecraft:deepslate_redstone_ore", "minecraft:copper_ore",
+        "minecraft:deepslate_copper_ore", "minecraft:coal_ore",
+        "minecraft:deepslate_coal_ore", "minecraft:chest",
+        "minecraft:spawner", "minecraft:nether_gold_ore"
+      ]
+    },
+    "esp": {
+      "enabled": false,
+      "keybind": "LEFT_ALT+E",
+      "renderDistance": 128,
+      "showPlayers": true,
+      "showHostile": true,
+      "showPassive": false,
+      "showItems": true,
+      "boxStyle": "OUTLINE",
+      "playerColor": "#FFFF0000",
+      "hostileColor": "#FFFF8800",
+      "passiveColor": "#FF00FF00",
+      "itemColor": "#FFFFFF00"
+    },
+    "fullbright": {
+      "enabled": false,
+      "keybind": "F"
+    },
+    "tracers": {
+      "enabled": false,
+      "keybind": "LEFT_ALT+T",
+      "maxDistance": 64,
+      "showPlayers": true,
+      "showHostile": true,
+      "showPassive": false
+    },
+    "freecam": {
+      "enabled": false,
+      "keybind": "F4",
+      "speed": 2.0
+    },
+    "chunkLoader": {
+      "enabled": false,
+      "keybind": "L",
+      "radius": 4
+    }
+  }
+}

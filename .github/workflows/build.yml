@@ -66,6 +66,9 @@ jobs:
           path: |
             mod-optimize/build/libs/*.jar
             mod-hacks/build/libs/*.jar
+            mod-vision/build/libs/*.jar
+            mod-water-physics/build/libs/*.jar
+            mod-water-entity/build/libs/*.jar
           retention-days: 14
 
       - name: Upload native Vulkan library

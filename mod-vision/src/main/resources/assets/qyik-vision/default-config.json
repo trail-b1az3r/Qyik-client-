@@ -1,0 +1,15 @@
+{
+  "lodRenderDistance": 256,
+  "maxLodRenderDistance": 512,
+  "lodQualityPreset": "balanced",
+  "atmosphericScattering": true,
+  "seamStitching": true,
+  "cloudShadows": false,
+  "transitionSmoothing": true,
+  "diskCacheSizeMB": 2048,
+  "generationThreads": 2,
+  "verticalDetail": true,
+  "waterRendering": true,
+  "biomeBlending": true,
+  "fogDensity": 1.0
+}
