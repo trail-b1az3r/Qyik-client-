@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.qyik.launcher.ui.controllers.HomeController"
+            fitToWidth="true" styleClass="content-scroll">
+
+    <VBox spacing="20" styleClass="home-container">
+        <padding>
+            <Insets top="30" right="30" bottom="30" left="30"/>
+        </padding>
+
+        <!-- Welcome Header -->
+        <VBox styleClass="welcome-section" spacing="8">
+            <Label fx:id="welcomeLabel" text="Welcome to Qyik Client" styleClass="page-title"/>
+            <Label text="Your modern Minecraft launcher with Modrinth integration, performance optimization, and more."
+                   styleClass="page-subtitle" wrapText="true"/>
+        </VBox>
+
+        <!-- Quick Launch Card -->
+        <VBox fx:id="quickLaunchBox" styleClass="card" spacing="10">
+            <padding>
+                <Insets top="16" right="20" bottom="16" left="20"/>
+            </padding>
+            <Label text="Quick Launch" styleClass="card-title"/>
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label fx:id="lastPlayedLabel" text="Last played version:" styleClass="card-text"/>
+                <Label fx:id="lastPlayedVersion" text="..." styleClass="version-badge"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Launch" onAction="#onQuickLaunch" styleClass="accent-button"/>
+            </HBox>
+        </VBox>
+
+        <!-- Stats Row -->
+        <HBox spacing="16">
+            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="4">
+                <padding>
+                    <Insets top="14" right="16" bottom="14" left="16"/>
+                </padding>
+                <Label text="Memory" styleClass="stat-title"/>
+                <Label fx:id="memoryStatLabel" text="..." styleClass="stat-value"/>
+            </VBox>
+            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="4">
+                <padding>
+                    <Insets top="14" right="16" bottom="14" left="16"/>
+                </padding>
+                <Label text="Active Version" styleClass="stat-title"/>
+                <Label fx:id="versionStatLabel" text="..." styleClass="stat-value"/>
+            </VBox>
+            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="4">
+                <padding>
+                    <Insets top="14" right="16" bottom="14" left="16"/>
+                </padding>
+                <Label text="Mods" styleClass="stat-title"/>
+                <Label fx:id="modsStatLabel" text="..." styleClass="stat-value"/>
+            </VBox>
+            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="4">
+                <padding>
+                    <Insets top="14" right="16" bottom="14" left="16"/>
+                </padding>
+                <Label text="Preset" styleClass="stat-title"/>
+                <Label fx:id="presetStatLabel" text="..." styleClass="stat-value"/>
+            </VBox>
+        </HBox>
+
+        <!-- Changelog -->
+        <VBox styleClass="card" spacing="10">
+            <padding>
+                <Insets top="16" right="20" bottom="16" left="20"/>
+            </padding>
+            <Label text="News &amp; Changelog" styleClass="card-title"/>
+            <ListView fx:id="changelogList" prefHeight="200" styleClass="changelog-list"/>
+        </VBox>
+
+    </VBox>
+</ScrollPane>

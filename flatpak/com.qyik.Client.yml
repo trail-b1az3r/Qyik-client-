@@ -1,0 +1,111 @@
+app-id: com.qyik.Client
+runtime: org.freedesktop.Platform
+runtime-version: "23.08"
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.openjdk17
+
+command: qyik-client
+
+finish-args:
+  # Network access for Minecraft authentication and downloads
+  - --share=network
+  # X11 and Wayland display access
+  - --share=ipc
+  - --socket=x11
+  - --socket=wayland
+  # GPU acceleration (Vulkan + OpenGL)
+  - --device=dri
+  # PulseAudio for game audio
+  - --socket=pulseaudio
+  # Filesystem access for .minecraft directory
+  - --filesystem=~/.minecraft
+  - --filesystem=~/.qyik
+  # Gamepad support
+  - --device=all
+
+build-options:
+  append-path: /usr/lib/sdk/openjdk17/bin
+  env:
+    JAVA_HOME: /usr/lib/sdk/openjdk17
+
+modules:
+  # --- GLFW (needed by vulkan-renderer) ---
+  - name: glfw
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBUILD_SHARED_LIBS=ON
+      - -DGLFW_BUILD_EXAMPLES=OFF
+      - -DGLFW_BUILD_TESTS=OFF
+      - -DGLFW_BUILD_DOCS=OFF
+    sources:
+      - type: archive
+        url: https://github.com/glfw/glfw/releases/download/3.4/glfw-3.4.zip
+        sha256: b5ec004b2712fd08e8861dc271428f048775200571f5ebfdcdd6e4b4dcec1e56
+
+  # --- GLM (header-only math library) ---
+  - name: glm
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DGLM_BUILD_TESTS=OFF
+    sources:
+      - type: archive
+        url: https://github.com/g-truc/glm/releases/download/1.0.1/glm-1.0.1-light.zip
+        sha256: 9f3174561fd26904b23f0db5e2e5f6c6397b16d3e4db89e16725b2a1e1c900cd
+
+  # --- Vulkan renderer native library ---
+  - name: qyik-vulkan-native
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+    build-options:
+      env:
+        JAVA_HOME: /usr/lib/sdk/openjdk17
+    sources:
+      - type: dir
+        path: ../vulkan-renderer/src/main/cpp
+
+  # --- Qyik Client (Gradle build) ---
+  - name: qyik-client
+    buildsystem: simple
+    build-options:
+      env:
+        JAVA_HOME: /usr/lib/sdk/openjdk17
+        GRADLE_USER_HOME: /run/build/qyik-client/.gradle-home
+    build-commands:
+      # Build all modules
+      - ./gradlew build -x test --no-daemon --console=plain
+      # Install launcher
+      - install -Dm644 launcher/build/libs/launcher-*.jar /app/share/qyik-client/qyik-launcher.jar
+      # Install mods
+      - install -Dm644 mod-optimize/build/libs/qyik-optimize-*.jar /app/share/qyik-client/mods/qyik-optimize.jar
+      - install -Dm644 mod-hacks/build/libs/qyik-hacks-*.jar /app/share/qyik-client/mods/qyik-hacks.jar
+      # Install vulkan renderer jar
+      - install -Dm644 vulkan-renderer/build/libs/qyik-vulkan-renderer-*.jar /app/share/qyik-client/qyik-vulkan-renderer.jar
+      # Install native library
+      - install -Dm755 /run/build/qyik-vulkan-native/_flatpak_build/libqyik_vulkan.so /app/lib/libqyik_vulkan.so || true
+      # Install wrapper script
+      - |
+        cat > /app/bin/qyik-client <<'LAUNCHER'
+        #!/bin/bash
+        exec /usr/lib/sdk/openjdk17/bin/java \
+          -Djava.library.path=/app/lib \
+          --add-opens javafx.graphics/javafx.scene=ALL-UNNAMED \
+          --add-opens javafx.controls/javafx.scene.control.skin=ALL-UNNAMED \
+          -jar /app/share/qyik-client/qyik-launcher.jar "$@"
+        LAUNCHER
+      - chmod 755 /app/bin/qyik-client
+      # Install desktop file and appdata
+      - install -Dm644 flatpak/com.qyik.Client.desktop /app/share/applications/com.qyik.Client.desktop
+      - install -Dm644 flatpak/com.qyik.Client.appdata.xml /app/share/metainfo/com.qyik.Client.appdata.xml
+      # Install icon (placeholder — replace with actual icon)
+      - mkdir -p /app/share/icons/hicolor/256x256/apps
+      - |
+        if [ -f assets/icon.png ]; then
+          install -Dm644 assets/icon.png /app/share/icons/hicolor/256x256/apps/com.qyik.Client.png
+        fi
+    sources:
+      - type: dir
+        path: ..

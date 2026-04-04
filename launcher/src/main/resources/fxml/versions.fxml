@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.qyik.launcher.ui.controllers.VersionsController"
+      spacing="16" styleClass="versions-container">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- Version List (Left Panel) -->
+    <VBox spacing="10" HBox.hgrow="ALWAYS" minWidth="350">
+        <Label text="Available Versions" styleClass="page-title"/>
+        <ListView fx:id="versionListView" VBox.vgrow="ALWAYS" styleClass="version-list"/>
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Button text="Select Active" onAction="#onSelectVersion" styleClass="accent-button"/>
+            <Button text="Install" onAction="#onInstallVersion" styleClass="install-version-button"/>
+            <Button text="Uninstall" onAction="#onUninstallVersion" styleClass="uninstall-button"/>
+        </HBox>
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <ProgressBar fx:id="downloadProgress" prefWidth="300" visible="false"/>
+            <Label fx:id="downloadStatusLabel" text="" styleClass="download-status"/>
+        </HBox>
+    </VBox>
+
+    <!-- Version Details (Right Panel) -->
+    <VBox spacing="12" minWidth="260" prefWidth="300">
+        <Label text="Version Details" styleClass="section-title"/>
+
+        <VBox styleClass="card" spacing="8">
+            <padding>
+                <Insets top="14" right="16" bottom="14" left="16"/>
+            </padding>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Selected:" styleClass="detail-label"/>
+                <Label fx:id="selectedVersionLabel" text="None" styleClass="version-badge"/>
+            </HBox>
+            <Label fx:id="versionDetailsLabel" text="" styleClass="detail-text" wrapText="true"/>
+        </VBox>
+
+        <Label text="Installed Mods" styleClass="section-title"/>
+        <ListView fx:id="versionModsList" VBox.vgrow="ALWAYS" styleClass="version-mods-list"/>
+    </VBox>
+
+</HBox>

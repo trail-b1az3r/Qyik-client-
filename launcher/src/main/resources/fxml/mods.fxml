@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.qyik.launcher.ui.controllers.ModsController"
+      spacing="12" styleClass="mods-container">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Mod Browser" styleClass="page-title"/>
+
+    <!-- Search and Filters -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Search Modrinth mods..."
+                   styleClass="search-field" HBox.hgrow="ALWAYS"/>
+        <Button text="Search" onAction="#onSearch" styleClass="accent-button"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Category:" styleClass="filter-label"/>
+        <ComboBox fx:id="categoryFilter" styleClass="filter-combo" prefWidth="140"/>
+        <Label text="Version:" styleClass="filter-label"/>
+        <ComboBox fx:id="versionFilter" styleClass="filter-combo" prefWidth="110"/>
+        <Label text="Sort:" styleClass="filter-label"/>
+        <ComboBox fx:id="sortFilter" styleClass="filter-combo" prefWidth="120"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <ProgressIndicator fx:id="searchProgress" visible="false" prefWidth="24" prefHeight="24"/>
+        <Label fx:id="resultCountLabel" text="" styleClass="result-count"/>
+    </HBox>
+
+    <!-- Tab pane: Browse / Installed -->
+    <TabPane fx:id="modTabPane" VBox.vgrow="ALWAYS" styleClass="mod-tabs">
+        <Tab text="Browse" closable="false">
+            <VBox spacing="8">
+                <ListView fx:id="modListView" VBox.vgrow="ALWAYS" styleClass="mod-list"/>
+                <HBox spacing="10" alignment="CENTER">
+                    <Button text="Previous" onAction="#onPrevPage" styleClass="nav-page-button"/>
+                    <Button text="Next" onAction="#onNextPage" styleClass="nav-page-button"/>
+                </HBox>
+            </VBox>
+        </Tab>
+        <Tab text="Installed" closable="false">
+            <VBox spacing="8">
+                <padding>
+                    <Insets top="10"/>
+                </padding>
+                <Label text="Installed mods for the selected version:" styleClass="card-text"/>
+                <ListView fx:id="installedModsList" VBox.vgrow="ALWAYS" styleClass="installed-mods-list"/>
+            </VBox>
+        </Tab>
+    </TabPane>
+
+</VBox>

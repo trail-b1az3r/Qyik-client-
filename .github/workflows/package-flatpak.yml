@@ -1,0 +1,54 @@
+name: Package Flatpak
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  build-flatpak:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Flatpak and flatpak-builder
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder
+          sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          sudo flatpak install -y flathub org.freedesktop.Platform//23.08
+          sudo flatpak install -y flathub org.freedesktop.Sdk//23.08
+          sudo flatpak install -y flathub org.freedesktop.Sdk.Extension.openjdk17//23.08
+
+      - name: Build Flatpak
+        run: |
+          flatpak-builder \
+            --force-clean \
+            --repo=flatpak-repo \
+            flatpak-build \
+            flatpak/com.qyik.Client.yml
+
+      - name: Export Flatpak bundle
+        run: |
+          flatpak build-bundle \
+            flatpak-repo \
+            dist/qyik-client.flatpak \
+            com.qyik.Client
+        env:
+          FLATPAK_BUILDER_N_JOBS: 4
+
+      - name: Upload Flatpak bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: qyik-client-flatpak
+          path: dist/qyik-client.flatpak
+          retention-days: 30
+
+      - name: Upload Flatpak to release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ github.event.release.tag_name }}" dist/qyik-client.flatpak

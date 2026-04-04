@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.qyik.launcher.ui.controllers.HacksController">
+
+    <!-- TOS Overlay (shown first) -->
+    <VBox fx:id="tosOverlay" styleClass="tos-overlay" spacing="16" alignment="CENTER"
+          maxWidth="550" maxHeight="420">
+        <padding>
+            <Insets top="30" right="40" bottom="30" left="40"/>
+        </padding>
+
+        <Label text="Terms of Service" styleClass="page-title"/>
+        <Label text="IMPORTANT: READ BEFORE CONTINUING" styleClass="tos-warning"/>
+
+        <Label wrapText="true" styleClass="tos-text"
+               text="The hack modules provided in Qyik Client are intended ONLY for use in singleplayer worlds or on servers where you have explicit permission from the server owner to use them.&#10;&#10;Using these features on public servers without permission may violate server rules, result in bans, and is generally considered unfair to other players.&#10;&#10;By accepting these terms, you acknowledge that:&#10;  - You will only use hacks in singleplayer or with explicit server permission&#10;  - You accept full responsibility for any consequences&#10;  - Qyik Client developers are not liable for misuse of these features"/>
+
+        <Region prefHeight="8"/>
+
+        <CheckBox fx:id="tosCheckbox" styleClass="tos-checkbox"
+                  text="I understand and agree to these terms"/>
+
+        <Button fx:id="tosAcceptButton" text="Accept &amp; Continue"
+                onAction="#onAcceptTos" styleClass="accent-button" disable="true"/>
+    </VBox>
+
+    <!-- Hacks Content (hidden until TOS accepted) -->
+    <ScrollPane fx:id="hacksContent" fitToWidth="true" visible="false" styleClass="content-scroll">
+        <VBox spacing="20">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Label text="Hack Modules" styleClass="page-title"/>
+            <Label text="Toggle modules and configure parameters. Only use in singleplayer or with server permission."
+                   styleClass="page-subtitle" wrapText="true"/>
+
+            <!-- Movement -->
+            <VBox spacing="10">
+                <Label text="Movement" styleClass="section-title"/>
+                <FlowPane fx:id="movementGrid" hgap="12" vgap="12" styleClass="hack-grid"/>
+            </VBox>
+
+            <!-- Combat -->
+            <VBox spacing="10">
+                <Label text="Combat" styleClass="section-title"/>
+                <FlowPane fx:id="combatGrid" hgap="12" vgap="12" styleClass="hack-grid"/>
+            </VBox>
+
+            <!-- Render -->
+            <VBox spacing="10">
+                <Label text="Render" styleClass="section-title"/>
+                <FlowPane fx:id="renderGrid" hgap="12" vgap="12" styleClass="hack-grid"/>
+            </VBox>
+
+            <!-- World -->
+            <VBox spacing="10">
+                <Label text="World" styleClass="section-title"/>
+                <FlowPane fx:id="worldGrid" hgap="12" vgap="12" styleClass="hack-grid"/>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+
+</StackPane>

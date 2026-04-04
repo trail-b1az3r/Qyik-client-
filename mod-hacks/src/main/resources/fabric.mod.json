@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "qyik-hacks",
+  "version": "${version}",
+  "name": "QyikHacks",
+  "description": "Hack/cheat modules for Minecraft. Usage restricted to singleplayer or servers with explicit permission.",
+  "authors": [
+    "Qyik Team"
+  ],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/qyik-hacks/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.qyik.hacks.QyikHacks"
+    ]
+  },
+  "mixins": [
+    "qyik-hacks.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=17",
+    "fabric-api": "*",
+    "qyik-optimize": "*"
+  },
+  "suggests": {}
+}

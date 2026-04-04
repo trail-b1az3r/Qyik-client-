@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.qyik.launcher.ui.controllers.MainController"
+            styleClass="root-pane">
+
+    <!-- Left Sidebar -->
+    <left>
+        <VBox fx:id="sidebar" styleClass="sidebar" spacing="4" prefWidth="220" minWidth="200">
+            <padding>
+                <Insets top="16" right="12" bottom="16" left="12"/>
+            </padding>
+
+            <!-- Branding -->
+            <Label text="QYIK" styleClass="brand-title"/>
+            <Label text="Client Launcher" styleClass="brand-subtitle"/>
+
+            <Region prefHeight="24"/>
+
+            <!-- Navigation Buttons -->
+            <Button fx:id="btnHome" text="Home" onAction="#onHomeClicked"
+                    styleClass="nav-button" maxWidth="Infinity"/>
+            <Button fx:id="btnMods" text="Mods (Modrinth)" onAction="#onModsClicked"
+                    styleClass="nav-button" maxWidth="Infinity"/>
+            <Button fx:id="btnVersions" text="Versions" onAction="#onVersionsClicked"
+                    styleClass="nav-button" maxWidth="Infinity"/>
+            <Button fx:id="btnHacks" text="Hacks" onAction="#onHacksClicked"
+                    styleClass="nav-button" maxWidth="Infinity"/>
+            <Button fx:id="btnSettings" text="Settings" onAction="#onSettingsClicked"
+                    styleClass="nav-button" maxWidth="Infinity"/>
+
+            <!-- Spacer -->
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- Version indicator -->
+            <HBox alignment="CENTER_LEFT" spacing="6">
+                <Label text="Version:" styleClass="sidebar-info-label"/>
+                <Label fx:id="versionLabel" text="..." styleClass="sidebar-info-value"/>
+            </HBox>
+
+            <Region prefHeight="8"/>
+
+            <!-- Launch Button -->
+            <Button fx:id="btnLaunch" text="LAUNCH" onAction="#onLaunchClicked"
+                    styleClass="launch-button" maxWidth="Infinity" prefHeight="48"/>
+
+            <Region prefHeight="4"/>
+
+            <!-- Status -->
+            <Label fx:id="statusLabel" text="Ready" styleClass="status-label"/>
+        </VBox>
+    </left>
+
+    <!-- Center Content Area -->
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area">
+            <padding>
+                <Insets top="0" right="0" bottom="0" left="0"/>
+            </padding>
+        </StackPane>
+    </center>
+
+</BorderPane>

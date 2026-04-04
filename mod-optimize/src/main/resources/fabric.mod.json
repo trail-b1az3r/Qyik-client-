@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "qyik-optimize",
+  "version": "1.0.0",
+  "name": "QyikOptimize",
+  "description": "Aggressive rendering, chunk loading, and entity processing optimizations. Sodium-like performance gains through greedy meshing, occlusion culling, LOD rendering, async chunk loading, and entity culling.",
+  "authors": [
+    "Qyik Team"
+  ],
+  "contact": {
+    "homepage": "https://github.com/qyik/qyik-optimize",
+    "sources": "https://github.com/qyik/qyik-optimize",
+    "issues": "https://github.com/qyik/qyik-optimize/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/qyik-optimize/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.qyik.optimize.QyikOptimize"
+    ]
+  },
+  "mixins": [
+    "qyik-optimize.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.14.0",
+    "minecraft": ">=1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  },
+  "suggests": {},
+  "breaks": {
+    "sodium": "*",
+    "optifine": "*"
+  },
+  "custom": {
+    "modmenu": {
+      "badges": ["optimization"],
+      "links": {
+        "modmenu.discord": "https://discord.gg/qyik"
+      }
+    }
+  }
+}

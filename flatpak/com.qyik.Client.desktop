@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Qyik Client
+GenericName=Minecraft Client
+Comment=High-performance Minecraft client with custom Vulkan renderer
+Exec=qyik-client
+Icon=com.qyik.Client
+Terminal=false
+Categories=Game;
+Keywords=minecraft;client;launcher;vulkan;
+StartupWMClass=com-qyik-launcher-QyikLauncher
+MimeType=x-scheme-handler/qyik;
