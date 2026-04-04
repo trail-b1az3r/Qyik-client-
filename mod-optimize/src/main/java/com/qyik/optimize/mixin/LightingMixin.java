@@ -3,7 +3,7 @@ package com.qyik.optimize.mixin;
 import com.qyik.optimize.QyikOptimize;
 import com.qyik.optimize.config.OptimizeConfig;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.ChunkPos;
+import net.minecraft.util.math.ChunkSectionPos;
 import net.minecraft.world.chunk.light.LightingProvider;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -126,7 +126,8 @@ public abstract class LightingMixin {
      */
     @Inject(
         method = "doLightUpdates",
-        at = @At("HEAD")
+        at = @At("HEAD"),
+        require = 0
     )
     private void qyikOptimize$onDoLightUpdates(CallbackInfoReturnable<Integer> cir) {
         QyikOptimize mod = QyikOptimize.getInstance();
@@ -178,15 +179,15 @@ public abstract class LightingMixin {
         method = "setSectionStatus",
         at = @At("HEAD")
     )
-    private void qyikOptimize$onSetSectionStatus(ChunkPos pos, boolean notReady, CallbackInfo ci) {
+    private void qyikOptimize$onSetSectionStatus(ChunkSectionPos pos, boolean notReady, CallbackInfo ci) {
         QyikOptimize mod = QyikOptimize.getInstance();
         if (mod == null) return;
 
         // When a section is marked as ready, its light data needs propagation
         // to neighboring sections. We ensure this is batched with other pending updates.
         if (!notReady) {
-            QyikOptimize.LOGGER.debug("[QyikOptimize] Section status changed for chunk [{},{}], {} pending lights",
-                pos.x, pos.z, qyikOptimize$pendingUpdates.size());
+            QyikOptimize.LOGGER.debug("[QyikOptimize] Section status changed for chunk [{},{},{}], {} pending lights",
+                pos.getSectionX(), pos.getSectionY(), pos.getSectionZ(), qyikOptimize$pendingUpdates.size());
         }
     }
 

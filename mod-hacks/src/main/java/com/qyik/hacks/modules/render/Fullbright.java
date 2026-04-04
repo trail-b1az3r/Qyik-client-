@@ -8,9 +8,12 @@ import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import org.lwjgl.glfw.GLFW;
 
+import java.lang.reflect.Field;
+
 /**
  * Maximum gamma/brightness allowing the player to see in complete darkness.
- * Applies a night vision effect that is client-side only.
+ * In 1.21.1, SimpleOption<Double> clamps gamma to [0,1], so we bypass it
+ * via reflection to force a higher value and also apply night vision as a backup.
  */
 public class Fullbright extends HackModule {
 
@@ -25,15 +28,15 @@ public class Fullbright extends HackModule {
         super.onEnable();
         // Save current gamma
         previousGamma = mc.options.getGamma().getValue();
-        // Set gamma to maximum (16.0 is effectively fullbright)
-        mc.options.getGamma().setValue(16.0);
+        // Bypass the SimpleOption clamp by setting the internal value directly
+        setGammaBypass(16.0);
     }
 
     @Override
     public void onDisable() {
         super.onDisable();
-        // Restore gamma
-        mc.options.getGamma().setValue(previousGamma);
+        // Restore gamma via bypass in case clamped value doesn't match
+        setGammaBypass(previousGamma);
         // Remove the night vision effect if we added one
         if (mc.player != null) {
             mc.player.removeStatusEffect(StatusEffects.NIGHT_VISION);
@@ -45,14 +48,34 @@ public class Fullbright extends HackModule {
     public void onTick(TickEvent event) {
         if (!PlayerUtil.isInGame()) return;
 
-        // Maintain high gamma in case something else resets it
-        mc.options.getGamma().setValue(16.0);
+        // Maintain high gamma via bypass
+        setGammaBypass(16.0);
 
         // Also apply night vision as a backup for areas where gamma alone isn't sufficient
         if (!mc.player.hasStatusEffect(StatusEffects.NIGHT_VISION)) {
             mc.player.addStatusEffect(new StatusEffectInstance(
                     StatusEffects.NIGHT_VISION, 400, 0, false, false, false
             ));
+        }
+    }
+
+    /**
+     * Bypass the SimpleOption<Double> validator/clamp by setting the internal 'value' field
+     * directly via reflection. Falls back to normal setValue if reflection fails.
+     */
+    private void setGammaBypass(double value) {
+        try {
+            var gammaOption = mc.options.getGamma();
+            // SimpleOption stores its value in a field named "value"
+            Field valueField = gammaOption.getClass().getDeclaredField("value");
+            valueField.setAccessible(true);
+            valueField.set(gammaOption, value);
+        } catch (Exception e) {
+            // Fallback: try normal set (will clamp to [0,1])
+            try {
+                mc.options.getGamma().setValue(Math.min(1.0, value));
+            } catch (Exception ignored) {
+            }
         }
     }
 

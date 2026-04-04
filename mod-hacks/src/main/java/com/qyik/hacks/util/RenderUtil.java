@@ -13,6 +13,10 @@ import java.awt.Color;
 
 /**
  * Utility methods for rendering boxes, lines, and world-to-screen projection.
+ * Updated for MC 1.21.1 rendering API:
+ * - Uses VertexConsumerProvider and RenderLayer instead of deprecated shader references
+ * - Removed RenderSystem.getModelViewMatrix() calls (removed in 1.21.x)
+ * - Uses Tessellator/BufferBuilder with the 1.21.1 API
  */
 public final class RenderUtil {
 
@@ -22,16 +26,16 @@ public final class RenderUtil {
     }
 
     /**
-     * Draw a 3D box outline in world space.
+     * Draw a 3D box outline in world space using RenderLayer.getLines().
      */
     public static void drawBoxOutline(MatrixStack matrices, Box box, Color color, float lineWidth) {
         Vec3d cam = mc.gameRenderer.getCamera().getPos();
-        double x1 = box.minX - cam.x;
-        double y1 = box.minY - cam.y;
-        double z1 = box.minZ - cam.z;
-        double x2 = box.maxX - cam.x;
-        double y2 = box.maxY - cam.y;
-        double z2 = box.maxZ - cam.z;
+        float x1 = (float) (box.minX - cam.x);
+        float y1 = (float) (box.minY - cam.y);
+        float z1 = (float) (box.minZ - cam.z);
+        float x2 = (float) (box.maxX - cam.x);
+        float y2 = (float) (box.maxY - cam.y);
+        float z2 = (float) (box.maxZ - cam.z);
 
         float r = color.getRed() / 255f;
         float g = color.getGreen() / 255f;
@@ -43,32 +47,30 @@ public final class RenderUtil {
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableCull();
         RenderSystem.lineWidth(lineWidth);
-        RenderSystem.setShader(GameRenderer::getRenderTypeLineProgram);
 
-        Tessellator tessellator = Tessellator.getInstance();
-        BufferBuilder buffer = tessellator.begin(VertexFormat.DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
-
+        VertexConsumerProvider.Immediate immediate = mc.getBufferBuilders().getEntityVertexConsumers();
+        VertexConsumer consumer = immediate.getBuffer(RenderLayer.getLines());
         Matrix4f matrix = matrices.peek().getPositionMatrix();
 
         // Bottom face
-        drawLine(buffer, matrix, x1, y1, z1, x2, y1, z1, r, g, b, a);
-        drawLine(buffer, matrix, x2, y1, z1, x2, y1, z2, r, g, b, a);
-        drawLine(buffer, matrix, x2, y1, z2, x1, y1, z2, r, g, b, a);
-        drawLine(buffer, matrix, x1, y1, z2, x1, y1, z1, r, g, b, a);
+        drawLineSegment(consumer, matrices, matrix, x1, y1, z1, x2, y1, z1, r, g, b, a);
+        drawLineSegment(consumer, matrices, matrix, x2, y1, z1, x2, y1, z2, r, g, b, a);
+        drawLineSegment(consumer, matrices, matrix, x2, y1, z2, x1, y1, z2, r, g, b, a);
+        drawLineSegment(consumer, matrices, matrix, x1, y1, z2, x1, y1, z1, r, g, b, a);
 
         // Top face
-        drawLine(buffer, matrix, x1, y2, z1, x2, y2, z1, r, g, b, a);
-        drawLine(buffer, matrix, x2, y2, z1, x2, y2, z2, r, g, b, a);
-        drawLine(buffer, matrix, x2, y2, z2, x1, y2, z2, r, g, b, a);
-        drawLine(buffer, matrix, x1, y2, z2, x1, y2, z1, r, g, b, a);
+        drawLineSegment(consumer, matrices, matrix, x1, y2, z1, x2, y2, z1, r, g, b, a);
+        drawLineSegment(consumer, matrices, matrix, x2, y2, z1, x2, y2, z2, r, g, b, a);
+        drawLineSegment(consumer, matrices, matrix, x2, y2, z2, x1, y2, z2, r, g, b, a);
+        drawLineSegment(consumer, matrices, matrix, x1, y2, z2, x1, y2, z1, r, g, b, a);
 
         // Vertical edges
-        drawLine(buffer, matrix, x1, y1, z1, x1, y2, z1, r, g, b, a);
-        drawLine(buffer, matrix, x2, y1, z1, x2, y2, z1, r, g, b, a);
-        drawLine(buffer, matrix, x2, y1, z2, x2, y2, z2, r, g, b, a);
-        drawLine(buffer, matrix, x1, y1, z2, x1, y2, z2, r, g, b, a);
+        drawLineSegment(consumer, matrices, matrix, x1, y1, z1, x1, y2, z1, r, g, b, a);
+        drawLineSegment(consumer, matrices, matrix, x2, y1, z1, x2, y2, z1, r, g, b, a);
+        drawLineSegment(consumer, matrices, matrix, x2, y1, z2, x2, y2, z2, r, g, b, a);
+        drawLineSegment(consumer, matrices, matrix, x1, y1, z2, x1, y2, z2, r, g, b, a);
 
-        BufferRenderer.drawWithGlobalProgram(buffer.end());
+        immediate.draw();
 
         RenderSystem.enableCull();
         RenderSystem.disableBlend();
@@ -77,7 +79,7 @@ public final class RenderUtil {
     }
 
     /**
-     * Draw a filled 3D box in world space.
+     * Draw a filled 3D box in world space using RenderLayer.getDebugFilledBox().
      */
     public static void drawBoxFilled(MatrixStack matrices, Box box, Color color) {
         Vec3d cam = mc.gameRenderer.getCamera().getPos();
@@ -97,49 +99,49 @@ public final class RenderUtil {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableCull();
-        RenderSystem.setShader(GameRenderer::getPositionColorProgram);
 
-        Tessellator tessellator = Tessellator.getInstance();
-        BufferBuilder buffer = tessellator.begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_COLOR);
+        VertexConsumerProvider.Immediate immediate = mc.getBufferBuilders().getEntityVertexConsumers();
+        VertexConsumer consumer = immediate.getBuffer(RenderLayer.getDebugFilledBox());
         Matrix4f matrix = matrices.peek().getPositionMatrix();
 
+        // Use WorldRenderer.drawBox helper logic - draw all 6 faces as quads
         // Bottom
-        buffer.vertex(matrix, x1, y1, z1).color(r, g, b, a);
-        buffer.vertex(matrix, x2, y1, z1).color(r, g, b, a);
-        buffer.vertex(matrix, x2, y1, z2).color(r, g, b, a);
-        buffer.vertex(matrix, x1, y1, z2).color(r, g, b, a);
+        consumer.vertex(matrix, x1, y1, z1).color(r, g, b, a);
+        consumer.vertex(matrix, x2, y1, z1).color(r, g, b, a);
+        consumer.vertex(matrix, x2, y1, z2).color(r, g, b, a);
+        consumer.vertex(matrix, x1, y1, z2).color(r, g, b, a);
 
         // Top
-        buffer.vertex(matrix, x1, y2, z1).color(r, g, b, a);
-        buffer.vertex(matrix, x1, y2, z2).color(r, g, b, a);
-        buffer.vertex(matrix, x2, y2, z2).color(r, g, b, a);
-        buffer.vertex(matrix, x2, y2, z1).color(r, g, b, a);
+        consumer.vertex(matrix, x1, y2, z1).color(r, g, b, a);
+        consumer.vertex(matrix, x1, y2, z2).color(r, g, b, a);
+        consumer.vertex(matrix, x2, y2, z2).color(r, g, b, a);
+        consumer.vertex(matrix, x2, y2, z1).color(r, g, b, a);
 
         // North (z1)
-        buffer.vertex(matrix, x1, y1, z1).color(r, g, b, a);
-        buffer.vertex(matrix, x1, y2, z1).color(r, g, b, a);
-        buffer.vertex(matrix, x2, y2, z1).color(r, g, b, a);
-        buffer.vertex(matrix, x2, y1, z1).color(r, g, b, a);
+        consumer.vertex(matrix, x1, y1, z1).color(r, g, b, a);
+        consumer.vertex(matrix, x1, y2, z1).color(r, g, b, a);
+        consumer.vertex(matrix, x2, y2, z1).color(r, g, b, a);
+        consumer.vertex(matrix, x2, y1, z1).color(r, g, b, a);
 
         // South (z2)
-        buffer.vertex(matrix, x1, y1, z2).color(r, g, b, a);
-        buffer.vertex(matrix, x2, y1, z2).color(r, g, b, a);
-        buffer.vertex(matrix, x2, y2, z2).color(r, g, b, a);
-        buffer.vertex(matrix, x1, y2, z2).color(r, g, b, a);
+        consumer.vertex(matrix, x1, y1, z2).color(r, g, b, a);
+        consumer.vertex(matrix, x2, y1, z2).color(r, g, b, a);
+        consumer.vertex(matrix, x2, y2, z2).color(r, g, b, a);
+        consumer.vertex(matrix, x1, y2, z2).color(r, g, b, a);
 
         // West (x1)
-        buffer.vertex(matrix, x1, y1, z1).color(r, g, b, a);
-        buffer.vertex(matrix, x1, y1, z2).color(r, g, b, a);
-        buffer.vertex(matrix, x1, y2, z2).color(r, g, b, a);
-        buffer.vertex(matrix, x1, y2, z1).color(r, g, b, a);
+        consumer.vertex(matrix, x1, y1, z1).color(r, g, b, a);
+        consumer.vertex(matrix, x1, y1, z2).color(r, g, b, a);
+        consumer.vertex(matrix, x1, y2, z2).color(r, g, b, a);
+        consumer.vertex(matrix, x1, y2, z1).color(r, g, b, a);
 
         // East (x2)
-        buffer.vertex(matrix, x2, y1, z1).color(r, g, b, a);
-        buffer.vertex(matrix, x2, y2, z1).color(r, g, b, a);
-        buffer.vertex(matrix, x2, y2, z2).color(r, g, b, a);
-        buffer.vertex(matrix, x2, y1, z2).color(r, g, b, a);
+        consumer.vertex(matrix, x2, y1, z1).color(r, g, b, a);
+        consumer.vertex(matrix, x2, y2, z1).color(r, g, b, a);
+        consumer.vertex(matrix, x2, y2, z2).color(r, g, b, a);
+        consumer.vertex(matrix, x2, y1, z2).color(r, g, b, a);
 
-        BufferRenderer.drawWithGlobalProgram(buffer.end());
+        immediate.draw();
 
         RenderSystem.enableCull();
         RenderSystem.disableBlend();
@@ -147,33 +149,32 @@ public final class RenderUtil {
     }
 
     /**
-     * Draw a line between two world positions.
+     * Draw a line between two world positions using RenderLayer.getLines().
      */
     public static void drawLine3D(MatrixStack matrices, Vec3d from, Vec3d to, Color color, float lineWidth) {
         Vec3d cam = mc.gameRenderer.getCamera().getPos();
-
-        matrices.push();
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.disableCull();
-        RenderSystem.lineWidth(lineWidth);
-        RenderSystem.setShader(GameRenderer::getRenderTypeLineProgram);
-
-        Tessellator tessellator = Tessellator.getInstance();
-        BufferBuilder buffer = tessellator.begin(VertexFormat.DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
-        Matrix4f matrix = matrices.peek().getPositionMatrix();
 
         float r = color.getRed() / 255f;
         float g = color.getGreen() / 255f;
         float b = color.getBlue() / 255f;
         float a = color.getAlpha() / 255f;
 
-        buffer.vertex(matrix, (float) (from.x - cam.x), (float) (from.y - cam.y), (float) (from.z - cam.z))
-                .color(r, g, b, a);
-        buffer.vertex(matrix, (float) (to.x - cam.x), (float) (to.y - cam.y), (float) (to.z - cam.z))
-                .color(r, g, b, a);
+        matrices.push();
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        RenderSystem.disableCull();
+        RenderSystem.lineWidth(lineWidth);
 
-        BufferRenderer.drawWithGlobalProgram(buffer.end());
+        VertexConsumerProvider.Immediate immediate = mc.getBufferBuilders().getEntityVertexConsumers();
+        VertexConsumer consumer = immediate.getBuffer(RenderLayer.getLines());
+        Matrix4f matrix = matrices.peek().getPositionMatrix();
+
+        drawLineSegment(consumer, matrices, matrix,
+                (float) (from.x - cam.x), (float) (from.y - cam.y), (float) (from.z - cam.z),
+                (float) (to.x - cam.x), (float) (to.y - cam.y), (float) (to.z - cam.z),
+                r, g, b, a);
+
+        immediate.draw();
 
         RenderSystem.enableCull();
         RenderSystem.disableBlend();
@@ -183,6 +184,8 @@ public final class RenderUtil {
 
     /**
      * Project a world-space position to screen coordinates.
+     * In 1.21.1, RenderSystem.getModelViewMatrix() is removed.
+     * We use the projection matrix only, since the model-view is identity at HUD render time.
      *
      * @return Vec3d with x, y in screen pixels and z as depth, or null if behind camera
      */
@@ -190,27 +193,49 @@ public final class RenderUtil {
         Camera camera = mc.gameRenderer.getCamera();
         Vec3d cam = camera.getPos();
 
-        Vector4f pos = new Vector4f(
-                (float) (worldPos.x - cam.x),
-                (float) (worldPos.y - cam.y),
-                (float) (worldPos.z - cam.z),
-                1.0f
-        );
+        // Transform to camera-relative coordinates
+        float dx = (float) (worldPos.x - cam.x);
+        float dy = (float) (worldPos.y - cam.y);
+        float dz = (float) (worldPos.z - cam.z);
 
-        // Apply model-view and projection matrices
-        Matrix4f modelView = new Matrix4f(RenderSystem.getModelViewMatrix());
-        Matrix4f projection = new Matrix4f(RenderSystem.getProjectionMatrix());
+        // Build the camera rotation matrix manually from camera pitch/yaw
+        // Camera looks along -Z in its local space
+        float pitch = camera.getPitch();
+        float yaw = camera.getYaw();
 
-        pos.mul(modelView);
-        pos.mul(projection);
+        double radPitch = Math.toRadians(pitch);
+        double radYaw = Math.toRadians(yaw + 180.0f);
 
-        if (pos.w <= 0.0f) {
+        float cosPitch = (float) Math.cos(radPitch);
+        float sinPitch = (float) Math.sin(radPitch);
+        float cosYaw = (float) Math.cos(radYaw);
+        float sinYaw = (float) Math.sin(radYaw);
+
+        // Rotate point into camera space
+        // Right vector:   ( cosYaw,       0,       sinYaw)
+        // Up vector:      (-sinPitch*sinYaw, cosPitch, sinPitch*cosYaw)  -- approximate
+        // Forward vector: (-cosPitch*sinYaw, -sinPitch, cosPitch*cosYaw) -- into screen
+
+        float rx = cosYaw * dx + sinYaw * dz;
+        float ry = -sinPitch * sinYaw * dx + cosPitch * dy + sinPitch * cosYaw * dz;
+        float rz = -cosPitch * sinYaw * dx - sinPitch * dy + cosPitch * cosYaw * dz;
+
+        if (rz <= 0.0f) {
             return null; // Behind camera
         }
 
+        // Apply perspective projection
+        Matrix4f projection = new Matrix4f(RenderSystem.getProjectionMatrix());
+        Vector4f clipPos = new Vector4f(rx, ry, rz, 1.0f);
+        clipPos.mul(projection);
+
+        if (clipPos.w <= 0.0f) {
+            return null;
+        }
+
         // Perspective divide
-        float ndcX = pos.x / pos.w;
-        float ndcY = pos.y / pos.w;
+        float ndcX = clipPos.x / clipPos.w;
+        float ndcY = clipPos.y / clipPos.w;
 
         // Convert to screen coordinates
         int width = mc.getWindow().getScaledWidth();
@@ -218,7 +243,7 @@ public final class RenderUtil {
         float screenX = (ndcX + 1.0f) * 0.5f * width;
         float screenY = (1.0f - ndcY) * 0.5f * height;
 
-        return new Vec3d(screenX, screenY, pos.z);
+        return new Vec3d(screenX, screenY, rz);
     }
 
     /**
@@ -243,11 +268,30 @@ public final class RenderUtil {
 
     // --- Internal helpers ---
 
-    private static void drawLine(BufferBuilder buffer, Matrix4f matrix,
-                                  double x1, double y1, double z1,
-                                  double x2, double y2, double z2,
-                                  float r, float g, float b, float a) {
-        buffer.vertex(matrix, (float) x1, (float) y1, (float) z1).color(r, g, b, a);
-        buffer.vertex(matrix, (float) x2, (float) y2, (float) z2).color(r, g, b, a);
+    /**
+     * Draw a line segment using LINES render layer with proper normals.
+     * In 1.21.1, RenderLayer.getLines() uses POSITION_COLOR_NORMAL vertex format.
+     */
+    private static void drawLineSegment(VertexConsumer consumer, MatrixStack matrices, Matrix4f matrix,
+                                         float x1, float y1, float z1,
+                                         float x2, float y2, float z2,
+                                         float r, float g, float b, float a) {
+        // Compute the normal direction for the line
+        float nx = x2 - x1;
+        float ny = y2 - y1;
+        float nz = z2 - z1;
+        float len = (float) Math.sqrt(nx * nx + ny * ny + nz * nz);
+        if (len > 0) {
+            nx /= len;
+            ny /= len;
+            nz /= len;
+        } else {
+            nx = 0;
+            ny = 1;
+            nz = 0;
+        }
+
+        consumer.vertex(matrix, x1, y1, z1).color(r, g, b, a).normal(matrices.peek(), nx, ny, nz);
+        consumer.vertex(matrix, x2, y2, z2).color(r, g, b, a).normal(matrices.peek(), nx, ny, nz);
     }
 }

@@ -17,6 +17,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * Mixin into ClientWorld to hook chunk load/unload events and dimension changes.
  * Feeds loaded chunk data into the ChunkDataExtractor for LOD generation,
  * and triggers LODWorld swaps on dimension changes.
+ *
+ * Entity tracking, chunk color reset, and disconnect handling are done via
+ * Fabric API events registered in QyikVision.onInitializeClient().
  */
 @Mixin(ClientWorld.class)
 public abstract class ClientWorldMixin {
@@ -28,26 +31,12 @@ public abstract class ClientWorldMixin {
     private boolean qyikVision$extractorInitialized = false;
 
     /**
-     * Hook into chunk loading to extract LOD data from newly loaded chunks.
-     * This captures chunk data as soon as the client receives it from the server.
-     */
-    @Inject(
-        method = "addEntity",
-        at = @At("HEAD"),
-        require = 0
-    )
-    private void qyikVision$onAddEntity(CallbackInfo ci) {
-        // No-op - entity tracking not needed for LOD
-    }
-
-    /**
      * Capture world initialization to set up the LOD extraction pipeline
      * and trigger dimension change handling.
      */
     @Inject(
         method = "<init>",
-        at = @At("RETURN"),
-        require = 0
+        at = @At("RETURN")
     )
     private void qyikVision$onWorldInit(CallbackInfo ci) {
         QyikVision instance = QyikVision.getInstance();
@@ -69,21 +58,6 @@ public abstract class ClientWorldMixin {
     }
 
     /**
-     * Hook into chunk operations to extract LOD data.
-     * This method is called when the client world marks a chunk as loaded
-     * and ready for rendering.
-     */
-    @Inject(
-        method = "resetChunkColor",
-        at = @At("HEAD"),
-        require = 0
-    )
-    private void qyikVision$onChunkColorReset(CallbackInfo ci) {
-        // Chunk color reset indicates the chunk has been populated with block data.
-        // This is a good time to extract LOD data.
-    }
-
-    /**
      * Extracts LOD data from a world chunk. Called from ChunkStatusMixin
      * or can be invoked directly when a chunk is loaded.
      */
@@ -99,26 +73,5 @@ public abstract class ClientWorldMixin {
             QyikVision.LOGGER.error("[QyikVision] Failed to extract chunk data at ({}, {})",
                 chunk.getPos().x, chunk.getPos().z, e);
         }
-    }
-
-    /**
-     * Hook into disconnect to trigger LOD save.
-     */
-    @Inject(
-        method = "disconnect",
-        at = @At("HEAD"),
-        require = 0
-    )
-    private void qyikVision$onDisconnect(CallbackInfo ci) {
-        QyikVision instance = QyikVision.getInstance();
-        if (instance != null) {
-            QyikVision.LOGGER.info("[QyikVision] Client disconnecting, saving LOD data...");
-            LODWorld lodWorld = instance.getLodWorld();
-            if (lodWorld != null) {
-                lodWorld.saveAllDirty();
-            }
-        }
-        qyikVision$extractorInitialized = false;
-        qyikVision$extractor = null;
     }
 }

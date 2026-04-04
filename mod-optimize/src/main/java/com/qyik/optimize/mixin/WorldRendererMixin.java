@@ -7,7 +7,7 @@ import com.qyik.optimize.render.OcclusionCuller;
 import com.qyik.optimize.render.RenderBatcher;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.render.*;
-import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.render.RenderTickCounter;
 import net.minecraft.util.math.Vec3d;
 import org.joml.Matrix4f;
 import org.spongepowered.asm.mixin.Final;
@@ -16,7 +16,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.Set;
@@ -55,14 +54,14 @@ public abstract class WorldRendererMixin {
      */
     @Inject(
         method = "render",
-        at = @At("HEAD")
+        at = @At("HEAD"),
+        require = 0
     )
     private void qyikOptimize$onRenderStart(
-            MatrixStack matrices, float tickDelta,
-            long limitTime, boolean renderBlockOutline,
+            RenderTickCounter tickCounter, boolean tick,
             Camera camera, GameRenderer gameRenderer,
             LightmapTextureManager lightmapTextureManager,
-            Matrix4f projectionMatrix,
+            Matrix4f matrix4f, Matrix4f matrix4f2,
             CallbackInfo ci) {
 
         QyikOptimize mod = QyikOptimize.getInstance();
@@ -118,10 +117,11 @@ public abstract class WorldRendererMixin {
      */
     @Inject(
         method = "renderLayer",
-        at = @At("HEAD")
+        at = @At("HEAD"),
+        require = 0
     )
     private void qyikOptimize$onRenderLayerStart(
-            RenderLayer renderLayer, MatrixStack matrices,
+            RenderLayer renderLayer,
             double cameraX, double cameraY, double cameraZ,
             Matrix4f positionMatrix,
             CallbackInfo ci) {
@@ -147,10 +147,11 @@ public abstract class WorldRendererMixin {
      */
     @Inject(
         method = "renderLayer",
-        at = @At("RETURN")
+        at = @At("RETURN"),
+        require = 0
     )
     private void qyikOptimize$onRenderLayerEnd(
-            RenderLayer renderLayer, MatrixStack matrices,
+            RenderLayer renderLayer,
             double cameraX, double cameraY, double cameraZ,
             Matrix4f positionMatrix,
             CallbackInfo ci) {
@@ -173,7 +174,8 @@ public abstract class WorldRendererMixin {
      */
     @Inject(
         method = "setupTerrain",
-        at = @At("HEAD")
+        at = @At("HEAD"),
+        require = 0
     )
     private void qyikOptimize$onSetupTerrain(
             Camera camera, Frustum frustum,
@@ -215,14 +217,14 @@ public abstract class WorldRendererMixin {
      */
     @Inject(
         method = "render",
-        at = @At("RETURN")
+        at = @At("RETURN"),
+        require = 0
     )
     private void qyikOptimize$onRenderEnd(
-            MatrixStack matrices, float tickDelta,
-            long limitTime, boolean renderBlockOutline,
+            RenderTickCounter tickCounter, boolean tick,
             Camera camera, GameRenderer gameRenderer,
             LightmapTextureManager lightmapTextureManager,
-            Matrix4f projectionMatrix,
+            Matrix4f matrix4f, Matrix4f matrix4f2,
             CallbackInfo ci) {
 
         QyikOptimize mod = QyikOptimize.getInstance();

@@ -10,6 +10,7 @@ import com.qyik.water.render.WaterRenderer;
 import com.qyik.water.shader.ReflectionRenderer;
 import com.qyik.water.shader.WaterShaderManager;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientChunkEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.minecraft.client.MinecraftClient;
@@ -63,6 +64,7 @@ public class QyikWaterPhysics implements ClientModInitializer {
 
         registerTickEvents();
         registerRenderEvents();
+        registerChunkEvents();
 
         lastSimulationNano = System.nanoTime();
         initialized = true;
@@ -105,6 +107,23 @@ public class QyikWaterPhysics implements ClientModInitializer {
                         client.world.getRandom()
                 );
             }
+        });
+    }
+
+    /**
+     * Registers Fabric API chunk load/unload events as a fallback for the
+     * ClientWorldMixin @Inject hooks, which target methods (onChunkLoaded,
+     * resetChunkColor) that may not exist in 1.21.1 Yarn mappings.
+     */
+    private void registerChunkEvents() {
+        ClientChunkEvents.CHUNK_LOAD.register((world, chunk) -> {
+            if (!initialized) return;
+            waterBodyDetector.invalidate();
+        });
+
+        ClientChunkEvents.CHUNK_UNLOAD.register((world, chunk) -> {
+            if (!initialized) return;
+            waterBodyDetector.invalidate();
         });
     }
 

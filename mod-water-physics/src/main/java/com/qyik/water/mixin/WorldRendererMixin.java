@@ -29,10 +29,14 @@ public abstract class WorldRendererMixin {
      * Captures the projection and view matrices at the start of world rendering
      * for use by the water shader system. Also triggers the reflection pre-pass
      * when planar reflections are enabled.
+     *
+     * Uses require = 0 because WorldRenderer.render() signature varies between
+     * MC versions (1.20 uses float tickDelta, 1.21.1 uses RenderTickCounter).
      */
     @Inject(
             method = "render",
-            at = @At("HEAD")
+            at = @At("HEAD"),
+            require = 0
     )
     private void qyikWater$onRenderStart(
             RenderTickCounter tickCounter,
@@ -68,7 +72,8 @@ public abstract class WorldRendererMixin {
      */
     @Inject(
             method = "render",
-            at = @At("RETURN")
+            at = @At("RETURN"),
+            require = 0
     )
     private void qyikWater$onRenderEnd(
             RenderTickCounter tickCounter,

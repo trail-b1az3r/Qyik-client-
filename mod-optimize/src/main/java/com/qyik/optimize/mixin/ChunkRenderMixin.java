@@ -5,9 +5,8 @@ import com.qyik.optimize.config.OptimizeConfig;
 import com.qyik.optimize.render.ChunkMeshBuilder;
 import com.qyik.optimize.render.LODManager;
 import net.minecraft.block.BlockState;
-import net.minecraft.client.render.chunk.ChunkBuilder;
+import net.minecraft.client.render.chunk.SectionBuilder;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.ChunkSection;
@@ -21,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.concurrent.Future;
 
 /**
- * Mixin into ChunkBuilder to replace chunk meshing with our optimized system.
+ * Mixin into SectionBuilder to replace chunk meshing with our optimized system.
  *
  * Optimizations applied:
  *   - Greedy meshing: combines adjacent same-type faces into larger quads,
@@ -31,7 +30,7 @@ import java.util.concurrent.Future;
  *   - Compact vertex format: 14 bytes/vertex instead of vanilla's 28 bytes
  *   - LOD-aware meshing: distant chunks get simplified geometry
  */
-@Mixin(ChunkBuilder.class)
+@Mixin(SectionBuilder.class)
 public abstract class ChunkRenderMixin {
 
     /**
@@ -60,7 +59,7 @@ public abstract class ChunkRenderMixin {
             return; // All our optimizations disabled, use vanilla path
         }
 
-        // Retrieve chunk and section info from this ChunkBuilder instance
+        // Retrieve chunk and section info from this SectionBuilder instance
         // Note: the actual field access depends on the Minecraft version mappings.
         // This demonstrates the approach; exact field names vary by mapping set.
         try {
@@ -181,7 +180,7 @@ public abstract class ChunkRenderMixin {
     @Unique
     private World qyikOptimize$getWorld() {
         // In a real Fabric mod, this would use @Shadow or accessor interfaces
-        // to access ChunkBuilder's world field. The exact field name depends
+        // to access SectionBuilder's world field. The exact field name depends
         // on the Minecraft version and mappings (Yarn/Mojmap).
         return null; // Placeholder - resolved at runtime by mixin framework
     }

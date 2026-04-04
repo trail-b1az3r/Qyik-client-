@@ -249,7 +249,7 @@ public class AsyncChunkLoader {
         }
         pendingQueue.clear();
         loadingSet.clear();
-        QyikOptimize.LOGGER.info("[QyikOptimize] AsyncChunkLoader shut down. Total loads: {}, avg: {:.2f}ms",
-            totalLoads, getAverageLoadTimeMs());
+        QyikOptimize.LOGGER.info("[QyikOptimize] AsyncChunkLoader shut down. Total loads: {}, avg: {}ms",
+            totalLoads, String.format("%.2f", getAverageLoadTimeMs()));
     }
 }

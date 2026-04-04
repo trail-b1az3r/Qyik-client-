@@ -6,7 +6,6 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.FallingBlockEntity;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.entity.mob.WaterCreatureEntity;
-import net.minecraft.entity.passive.FishEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.projectile.FishingBobberEntity;
 import net.minecraft.entity.vehicle.BoatEntity;
@@ -180,7 +179,7 @@ public class CollisionDetector {
             if (state.ticksInWater % 10 == 0) {
                 simulation.addSource(WaveSource.ripple(pos.x, pos.z, 0.03, 3.0, 0.5));
             }
-        } else if (entity instanceof WaterCreatureEntity || entity instanceof FishEntity) {
+        } else if (entity instanceof WaterCreatureEntity) {
             // Aquatic entities create subtle movement waves
             if (horizontalSpeed > 0.02 && state.ticksInWater % 5 == 0) {
                 simulation.addSource(WaveSource.ripple(pos.x, pos.z, 0.015, 2.0, 0.2));

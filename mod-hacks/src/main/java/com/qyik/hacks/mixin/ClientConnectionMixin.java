@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(ClientConnection.class)
 public class ClientConnectionMixin {
 
-    @Inject(method = "send(Lnet/minecraft/network/packet/Packet;)V", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "send(Lnet/minecraft/network/packet/Packet;)V", at = @At("HEAD"), cancellable = true, require = 0)
     private void onSendPacket(Packet<?> packet, CallbackInfo ci) {
         if (QyikHacks.getInstance() != null && QyikHacks.getInstance().getEventBus() != null) {
             PacketEvent event = new PacketEvent(packet, PacketEvent.Direction.SEND);
@@ -28,7 +28,7 @@ public class ClientConnectionMixin {
         }
     }
 
-    @Inject(method = "handlePacket", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "handlePacket", at = @At("HEAD"), cancellable = true, require = 0)
     private static <T extends PacketListener> void onReceivePacket(Packet<T> packet, PacketListener listener, CallbackInfo ci) {
         if (QyikHacks.getInstance() != null && QyikHacks.getInstance().getEventBus() != null) {
             PacketEvent event = new PacketEvent(packet, PacketEvent.Direction.RECEIVE);

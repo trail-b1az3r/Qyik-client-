@@ -29,10 +29,15 @@ public abstract class ClientWorldMixin {
      * Intercepts block state changes to detect modifications near water.
      * When a block changes adjacent to water, it may create splashes or
      * require water body re-detection.
+     *
+     * Uses require = 0 because the method name may differ between MC versions
+     * (handleBlockUpdate in some, setBlockState in others). A Fabric API
+     * fallback is registered in the mod initializer.
      */
     @Inject(
             method = "handleBlockUpdate",
-            at = @At("RETURN")
+            at = @At("RETURN"),
+            require = 0
     )
     private void qyikWater$onBlockUpdate(BlockPos pos, BlockState state, int flags, CallbackInfo ci) {
         QyikWaterPhysics mod = QyikWaterPhysics.getInstance();
@@ -80,10 +85,13 @@ public abstract class ClientWorldMixin {
 
     /**
      * Hooks chunk loading to trigger water body detection for new chunks.
+     * Uses require = 0 because onChunkLoaded may not exist in 1.21.1 Yarn.
+     * A Fabric API ClientChunkEvents.CHUNK_LOAD fallback is registered in the mod initializer.
      */
     @Inject(
             method = "onChunkLoaded",
-            at = @At("RETURN")
+            at = @At("RETURN"),
+            require = 0
     )
     private void qyikWater$onChunkLoaded(int chunkX, int chunkZ, CallbackInfo ci) {
         QyikWaterPhysics mod = QyikWaterPhysics.getInstance();
@@ -95,10 +103,13 @@ public abstract class ClientWorldMixin {
 
     /**
      * Hooks chunk unloading to clean up wave grids for out-of-range water bodies.
+     * Uses require = 0 because resetChunkColor may not exist in 1.21.1 Yarn.
+     * A Fabric API ClientChunkEvents.CHUNK_UNLOAD fallback is registered in the mod initializer.
      */
     @Inject(
             method = "resetChunkColor",
-            at = @At("RETURN")
+            at = @At("RETURN"),
+            require = 0
     )
     private void qyikWater$onChunkUnloaded(BlockPos pos, CallbackInfo ci) {
         QyikWaterPhysics mod = QyikWaterPhysics.getInstance();

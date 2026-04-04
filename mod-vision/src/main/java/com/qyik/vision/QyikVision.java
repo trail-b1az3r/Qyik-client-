@@ -6,7 +6,9 @@ import com.qyik.vision.render.LODRenderer;
 import com.qyik.vision.render.LODShaderProgram;
 import com.qyik.vision.chunk.LODDataCache;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientChunkEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.minecraft.client.MinecraftClient;
 import net.fabricmc.loader.api.FabricLoader;
@@ -73,6 +75,27 @@ public class QyikVision implements ClientModInitializer {
         WorldRenderEvents.START.register(context -> {
             if (initialized) {
                 lodRenderer.updateCamera(context);
+            }
+        });
+
+        // Register disconnect event - save LOD data when leaving server/world
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
+            LOGGER.info("[Qyik Vision] Client disconnecting, saving LOD data...");
+            if (lodWorld != null) {
+                lodWorld.saveAllDirty();
+            }
+        });
+
+        // Register chunk load event - extract LOD data from newly loaded chunks
+        ClientChunkEvents.CHUNK_LOAD.register((world, chunk) -> {
+            if (lodWorld != null) {
+                try {
+                    var extractor = new com.qyik.vision.chunk.ChunkDataExtractor(lodWorld);
+                    extractor.extractChunkData(world, chunk);
+                } catch (Exception e) {
+                    LOGGER.error("[Qyik Vision] Failed to extract chunk data at ({}, {})",
+                        chunk.getPos().x, chunk.getPos().z, e);
+                }
             }
         });
 

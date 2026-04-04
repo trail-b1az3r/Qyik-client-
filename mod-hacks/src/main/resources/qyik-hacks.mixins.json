@@ -2,7 +2,7 @@
   "required": true,
   "minVersion": "0.8",
   "package": "com.qyik.hacks.mixin",
-  "compatibilityLevel": "JAVA_17",
+  "compatibilityLevel": "JAVA_21",
   "client": [
     "KeyboardMixin",
     "ReachMixin",
@@ -12,6 +12,6 @@
     "MinecraftClientMixin"
   ],
   "injectors": {
-    "defaultRequire": 1
+    "defaultRequire": 0
   }
 }

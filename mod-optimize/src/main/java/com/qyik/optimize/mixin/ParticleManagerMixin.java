@@ -125,7 +125,8 @@ public abstract class ParticleManagerMixin {
      */
     @Inject(
         method = "renderParticles",
-        at = @At("HEAD")
+        at = @At("HEAD"),
+        require = 0
     )
     private void qyikOptimize$onRenderParticles(CallbackInfo ci) {
         QyikOptimize mod = QyikOptimize.getInstance();

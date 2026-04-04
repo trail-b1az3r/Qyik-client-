@@ -105,6 +105,8 @@ public class ESPHack extends HackModule {
 
     /**
      * Draw a name tag at a world position that's visible through walls.
+     * In 1.21.1, DrawContext is not available via inGameHud.getContext().
+     * We construct a DrawContext directly from the available rendering state.
      */
     private void drawNameTag(MatrixStack matrices, String name, Vec3d pos, Color color) {
         Vec3d screenPos = RenderUtil.worldToScreen(pos);
@@ -115,16 +117,16 @@ public class ESPHack extends HackModule {
         float x = (float) screenPos.x - textWidth / 2f;
         float y = (float) screenPos.y;
 
-        // Draw background
         matrices.push();
 
-        // Use the 2D drawing context for text
-        var drawContext = mc.inGameHud.getContext();
-        if (drawContext != null) {
-            int bgColor = (color.getRGB() & 0x00FFFFFF) | 0x60000000;
-            drawContext.fill((int) x - 2, (int) y - 2, (int) x + textWidth + 2, (int) y + 10, bgColor);
-            drawContext.drawText(textRenderer, name, (int) x, (int) y, 0xFFFFFFFF, true);
-        }
+        // Create a DrawContext using the immediate vertex consumer provider
+        VertexConsumerProvider.Immediate immediate = mc.getBufferBuilders().getEntityVertexConsumers();
+        net.minecraft.client.gui.DrawContext drawContext = new net.minecraft.client.gui.DrawContext(mc, immediate);
+
+        int bgColor = (color.getRGB() & 0x00FFFFFF) | 0x60000000;
+        drawContext.fill((int) x - 2, (int) y - 2, (int) x + textWidth + 2, (int) y + 10, bgColor);
+        drawContext.drawText(textRenderer, name, (int) x, (int) y, 0xFFFFFFFF, true);
+        immediate.draw();
 
         matrices.pop();
     }

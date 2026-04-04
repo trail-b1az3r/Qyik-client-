@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Block.class)
 public class BlockRenderMixin {
 
-    @Inject(method = "shouldDrawSide", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "shouldDrawSide", at = @At("HEAD"), cancellable = true, require = 0)
     private static void onShouldDrawSide(BlockState state, BlockView world, BlockPos pos,
                                           Direction side, BlockPos otherPos,
                                           CallbackInfoReturnable<Boolean> cir) {

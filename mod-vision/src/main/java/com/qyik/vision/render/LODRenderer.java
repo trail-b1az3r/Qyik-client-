@@ -331,9 +331,8 @@ public class LODRenderer {
             if (!needsRebuild) continue;
 
             // Build combined mesh for all chunks in this region
-            ByteBuffer combinedBuffer = ByteBuffer.allocateDirect(
+            ByteBuffer combinedBuffer = MemoryUtil.memAlloc(
                 chunks.size() * 16 * 16 * 36 * LODMeshBuilder.VERTEX_SIZE);
-            combinedBuffer.order(java.nio.ByteOrder.nativeOrder());
 
             for (LODChunk chunk : chunks) {
                 ByteBuffer chunkMesh = meshBuilder.buildMesh(chunk, cameraX, cameraZ, maxLodDist);

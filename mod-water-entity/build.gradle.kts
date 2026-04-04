@@ -6,10 +6,10 @@ plugins {
 version = "1.0.0"
 group = "com.qyik.waterentity"
 
-val minecraftVersion = "1.21.4"
-val yarnMappings = "1.21.4+build.8"
-val loaderVersion = "0.16.10"
-val fabricApiVersion = "0.114.0+1.21.4"
+val minecraftVersion: String = property("minecraft_version") as String
+val yarnMappings: String = property("yarn_mappings") as String
+val loaderVersion: String = property("loader_version") as String
+val fabricApiVersion: String = property("fabric_version") as String
 
 repositories {
     mavenCentral()

@@ -82,7 +82,7 @@ public final class PlayerUtil {
     public static float getPitchTo(Vec3d target) {
         if (mc.player == null) return 0;
         double dx = target.x - mc.player.getX();
-        double dy = target.y - (mc.player.getY() + mc.player.getEyeHeight(mc.player.getPose()));
+        double dy = target.y - (mc.player.getY() + mc.player.getStandingEyeHeight());
         double dz = target.z - mc.player.getZ();
         double dist = Math.sqrt(dx * dx + dz * dz);
         return (float) -Math.toDegrees(Math.atan2(dy, dist));

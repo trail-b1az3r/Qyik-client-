@@ -61,20 +61,11 @@ public class SpeedHack extends HackModule {
     }
 
     /**
-     * Timer mode: manipulate the render tick length to speed up the game.
-     * This makes everything faster, including movement.
+     * Timer mode: boost movement speed by amplifying the motion vector.
+     * In 1.21.1, direct timer manipulation is not reliably exposed, so
+     * we apply a stronger velocity boost instead.
      */
     private void applyTimerSpeed() {
-        // Access the timer via the MinecraftClient render tick manager
-        // The default tick length is 50ms (20 TPS). Reducing it speeds up the game.
-        float defaultTickLength = 50.0f;
-        float modifiedTickLength = (float) (defaultTickLength / multiplier.getValue());
-
-        // We use the render tick counter's tick time field
-        // In Fabric 1.21.1, this is accessed through MinecraftClient
-        mc.getRenderTickCounter().getTickDelta(true);
-
-        // Directly modify motion as a fallback approach that works reliably
         if (mc.player.input.movementForward != 0 || mc.player.input.movementSideways != 0) {
             Vec3d velocity = mc.player.getVelocity();
             double boost = multiplier.getValue() * 0.8;

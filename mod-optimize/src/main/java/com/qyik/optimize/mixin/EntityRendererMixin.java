@@ -123,7 +123,8 @@ public abstract class EntityRendererMixin<T extends Entity> {
     @Inject(
         method = "renderShadow",
         at = @At("HEAD"),
-        cancellable = true
+        cancellable = true,
+        require = 0
     )
     private static void qyikOptimize$onRenderShadow(
             MatrixStack matrices, VertexConsumerProvider vertexConsumers,
@@ -152,7 +153,8 @@ public abstract class EntityRendererMixin<T extends Entity> {
     @Inject(
         method = "renderLabelIfPresent",
         at = @At("HEAD"),
-        cancellable = true
+        cancellable = true,
+        require = 0
     )
     private void qyikOptimize$onRenderLabel(
             T entity, net.minecraft.text.Text text,

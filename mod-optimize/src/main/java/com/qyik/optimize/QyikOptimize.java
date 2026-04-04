@@ -107,8 +107,8 @@ public class QyikOptimize implements ClientModInitializer {
                     averageFrameTimeMs = (frameTimeAccumulator / (double) frameCount) / 1_000_000.0;
                 }
                 if (config.isDebugOverlay()) {
-                    LOGGER.debug("[QyikOptimize] avg frame: {:.2f}ms | chunks: {}/{} rendered/culled | entities: {}/{} rendered/culled",
-                        averageFrameTimeMs, chunksRendered, chunksCulled, entitiesRendered, entitiesCulled);
+                    LOGGER.debug("[QyikOptimize] avg frame: {}ms | chunks: {}/{} rendered/culled | entities: {}/{} rendered/culled",
+                        String.format("%.2f", averageFrameTimeMs), chunksRendered, chunksCulled, entitiesRendered, entitiesCulled);
                 }
                 frameTimeAccumulator = 0;
                 frameCount = 0;
